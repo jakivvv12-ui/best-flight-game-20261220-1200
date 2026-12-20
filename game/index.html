@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Emberline Air Mail — a valley flight game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="touch" aria-hidden="true">
+  <div class="pad pad-left">
+    <button data-axis="bank:-1" class="tbtn">&#9664;</button>
+    <button data-axis="pitch:1" class="tbtn">&#9650;</button>
+    <button data-axis="pitch:-1" class="tbtn">&#9660;</button>
+    <button data-axis="bank:1" class="tbtn">&#9654;</button>
+  </div>
+  <div class="pad pad-right">
+    <button data-hold="throttleUp" class="tbtn wide">THR +</button>
+    <button data-hold="throttleDown" class="tbtn wide">THR &minus;</button>
+    <button data-action="gear" class="tbtn wide">GEAR</button>
+    <button data-hold="brake" class="tbtn wide">BRAKE</button>
+  </div>
+  <div class="pad pad-top">
+    <button data-action="confirm" class="tbtn wide accent">FLY</button>
+    <button data-action="pause" class="tbtn wide">PAUSE</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
