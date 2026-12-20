@@ -1,0 +1,75 @@
+/* Emberline Air Mail — page shell and touch pads. The game itself is all
+   canvas; this only sizes the stage and floats the touch controls. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #10161f;
+  overflow: hidden;
+  font-family: Verdana, Geneva, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+
+#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  cursor: crosshair;
+}
+
+/* Touch pads appear only where the pointer is coarse (phones, tablets). */
+#touch { display: none; }
+
+@media (pointer: coarse) {
+  #touch { display: block; }
+  .pad {
+    position: fixed;
+    display: flex;
+    gap: 8px;
+    z-index: 5;
+  }
+  .pad-left {
+    left: 10px;
+    bottom: 150px;
+    display: grid;
+    grid-template-columns: 52px 52px;
+    grid-template-rows: 52px 52px;
+  }
+  .pad-right {
+    right: 10px;
+    bottom: 150px;
+    flex-direction: column;
+  }
+  .pad-top {
+    right: 10px;
+    top: 64px;
+    flex-direction: row;
+  }
+  .tbtn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 214, 140, 0.55);
+    background: rgba(16, 22, 30, 0.55);
+    color: #ffe9b0;
+    font-size: 17px;
+    font-weight: bold;
+    touch-action: none;
+  }
+  .tbtn.wide {
+    width: 76px;
+    border-radius: 14px;
+    font-size: 12px;
+  }
+  .tbtn.accent {
+    background: rgba(194, 59, 42, 0.75);
+    color: #fff;
+  }
+  .tbtn:active { background: rgba(255, 210, 62, 0.5); }
+}
